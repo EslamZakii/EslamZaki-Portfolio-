@@ -68,9 +68,7 @@ function setupAchievement() {
   const unlockCv = () => document.body.classList.add("cv-unlocked");
   window.addEventListener("level-complete", (e) => {
     unlockCv();
-    if (sessionStorage.getItem("achievementSeen") === "1") { reopen.hidden = false; return; }
-    sessionStorage.setItem("achievementSeen", "1");
-    open(e.detail);
+    open(e.detail); // every hit on the trophy block opens the card
   });
   reopen.addEventListener("click", () => open());
   document.getElementById("ach-close").addEventListener("click", () => dialog.close());

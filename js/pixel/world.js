@@ -187,10 +187,8 @@ function init() {
         finale.hitDone = true;
         finale.bump = 1;
         vfx.celebrate(finale.x, BLOCK_Y + 16);
-        if (!goalSent) {
-          goalSent = true;
-          window.dispatchEvent(new CustomEvent("level-complete", { detail: { coins, total: blocks.length } }));
-        }
+        // Fires on every hit, so the achievement card opens each time.
+        window.dispatchEvent(new CustomEvent("level-complete", { detail: { coins, total: blocks.length } }));
       }
       if (p >= 1) { finale.t = -1; finale.hitDone = false; }
     }
@@ -201,7 +199,7 @@ function init() {
 
   // ---- Loop ----
   const clock = new THREE.Clock();
-  let lastWorldX = 0, facing = 1, frames = 0, fpsTimer = 0, goalSent = false, wasAirborne = false;
+  let lastWorldX = 0, facing = 1, frames = 0, fpsTimer = 0, wasAirborne = false;
 
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
