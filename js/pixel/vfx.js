@@ -103,6 +103,12 @@ export function createVfx(scene) {
       emit(x, blockTop, 12, { colors: SPARK_COLORS, speed: 70, up: 120, life: 0.55, size: 1 });
       addActor(coinCanvas, x, blockTop, "coin");
     },
+    /** Big finale burst for the achievement block. */
+    celebrate(x, blockTop) {
+      emit(x, blockTop, 28, { colors: SPARK_COLORS, speed: 110, up: 170, life: 0.9, size: 2 });
+      addActor(coinCanvas, x, blockTop, "coin");
+      for (let i = 0; i < 4; i++) addActor(sparkleCanvas, x - 18 + i * 12, blockTop + 8 + (i % 2) * 14, "sparkle");
+    },
     /** Hero landed at world x on ground y. */
     dust(x, y) {
       emit(x, y, 6, { colors: DUST_COLORS, speed: 40, up: 30, life: 0.35, size: 1 });

@@ -13,6 +13,7 @@ export const PALETTE = {
   U: "#8b5a2b", u: "#5e3a1a", // used block / stone
   A: "#1f4fa8", a: "#143477", // lapis
   R: "#c8553d",
+  C: "#5b8ff0", // light lapis (trophy block highlight)
 };
 
 const HERO_HEAD = [
@@ -143,6 +144,26 @@ export const TROPHY = [
   "....KUUUUUUK....",
   "...KKKKKKKKKK...",
   "................",
+];
+
+// Final "achievement" block: lapis with a golden cup.
+export const TROPHY_BLOCK = [
+  "KKKKKKKKKKKKKKKK",
+  "KCCCCCCCCCCCCCaK",
+  "KCAAAAAAAAAAAAaK",
+  "KCAAKLLLLLLKAAaK",
+  "KCAKGLLGGGGgKAaK",
+  "KCAKGLGGGGGgKAaK",
+  "KCAAKLGGGGgKAAaK",
+  "KCAAAKLGGgKAAAaK",
+  "KCAAAAKGgKAAAAaK",
+  "KCAAAAKGgKAAAAaK",
+  "KCAAAKLGGgKAAAaK",
+  "KCAAKUUUUUUKAAaK",
+  "KCAAKKKKKKKKAAaK",
+  "KCAAAAAAAAAAAAaK",
+  "KaaaaaaaaaaaaaaK",
+  "KKKKKKKKKKKKKKKK",
 ];
 
 export const PLUS_ONE = [

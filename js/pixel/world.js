@@ -3,7 +3,7 @@
 //   #bg  — sky, sun, clouds, pyramids, dunes, temples (behind content)
 //   #fg  — ground, hieroglyph blocks, coins, hero, ankh goal (in front, bottom strip)
 import * as THREE from "three";
-import { spriteCanvas, HERO_IDLE, HERO_RUN_A, HERO_RUN_B, HERO_JUMP, BLOCK } from "./sprites.js";
+import { spriteCanvas, HERO_IDLE, HERO_RUN_A, HERO_RUN_B, HERO_JUMP, BLOCK, TROPHY_BLOCK } from "./sprites.js";
 import { createVfx } from "./vfx.js";
 import { paintSky, paintSun, paintClouds, paintPyramids, paintDunes, paintTemples, paintGround, paintAnkh } from "./painters.js";
 
@@ -14,6 +14,7 @@ const BLOCK_Y = GROUND_H + 28;   // bottom of hieroglyph blocks
 const JUMP_RANGE = 16;           // horizontal art px over which the hero jumps
 const JUMP_HEIGHT = 13;
 const SCROLL_TO_WORLD = 0.9;     // world px per (screen px / scale)
+const FINALE_JUMP_TIME = 0.55;   // seconds for the timed jump into the trophy block
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function texture(canvas, repeat = false) {
@@ -100,6 +101,10 @@ function init() {
   const vfx = createVfx(fgScene);
   const ankh = spriteMesh(paintAnkh());
   fgScene.add(ankh);
+  // Achievement block: sits exactly above where the hero stops at the bottom of the page.
+  const trophy = spriteMesh(spriteCanvas(TROPHY_BLOCK));
+  fgScene.add(trophy);
+  const finale = { x: 0, t: -1, armed: true, hitDone: false, bump: 0 };
 
   const hud = {
     coins: document.getElementById("hud-coins"),
@@ -130,7 +135,9 @@ function init() {
         x: toWorld(Math.max(triggerScroll, 0)) + heroScreenX + 40,
       };
     });
-    worldEnd = toWorld(document.documentElement.scrollHeight - window.innerHeight) + heroScreenX + 48;
+    const endHeroX = toWorld(document.documentElement.scrollHeight - window.innerHeight) + heroScreenX;
+    worldEnd = endHeroX + 48;
+    finale.x = endHeroX;
     resyncHits = true; // collect any block that now sits behind the hero
   }
   let resyncHits = false;
@@ -163,6 +170,33 @@ function init() {
     b.collected = true;
     coins += 1;
     if (hud.coins) hud.coins.textContent = String(coins).padStart(2, "0");
+  }
+
+  // Timed (not position-based) jump so the hero lands instead of hovering under the
+  // block when the page stops scrolling. The hit at the jump apex unlocks the achievement.
+  function updateFinale(dt, heroWorldX, camX, heroY) {
+    const dx = heroWorldX - finale.x;
+    if (dx < -JUMP_RANGE) finale.armed = true;
+    if (finale.armed && finale.t < 0 && dx >= -4) { finale.t = 0; finale.armed = false; }
+    let y = heroY;
+    if (finale.t >= 0) {
+      finale.t += dt;
+      const p = finale.t / FINALE_JUMP_TIME;
+      if (p < 1) y = Math.max(y, GROUND_H + JUMP_HEIGHT * Math.sin(Math.PI * p));
+      if (!finale.hitDone && p >= 0.5) {
+        finale.hitDone = true;
+        finale.bump = 1;
+        vfx.celebrate(finale.x, BLOCK_Y + 16);
+        if (!goalSent) {
+          goalSent = true;
+          window.dispatchEvent(new CustomEvent("level-complete", { detail: { coins, total: blocks.length } }));
+        }
+      }
+      if (p >= 1) { finale.t = -1; finale.hitDone = false; }
+    }
+    finale.bump = Math.max(0, finale.bump - dt * 5);
+    trophy.position.set(Math.round(finale.x - camX), BLOCK_Y + Math.round(Math.sin(finale.bump * Math.PI) * 4), 0);
+    return y;
   }
 
   // ---- Loop ----
@@ -209,6 +243,7 @@ function init() {
     }
     resyncHits = false;
     if (hud.world && currentLevel) hud.world.textContent = currentLevel;
+    heroY = updateFinale(dt, heroWorldX, camX, heroY);
 
     const running = Math.abs(moved) > 0.3;
     const runFrame = 1 + (Math.floor(Math.abs(heroWorldX) / 5) % 2);
@@ -222,11 +257,6 @@ function init() {
     vfx.update(dt, camX);
 
     ankh.position.set(Math.round(worldEnd - camX), GROUND_H, 0);
-    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
-    if (atEnd && !goalSent) {
-      goalSent = true;
-      window.dispatchEvent(new CustomEvent("level-complete", { detail: { coins, total: blocks.length } }));
-    }
 
     bg.render(bgScene, bgCam);
     fg.render(fgScene, fgCam);

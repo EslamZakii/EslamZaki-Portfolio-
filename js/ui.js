@@ -64,8 +64,8 @@ function setupAchievement() {
     reopen.hidden = false;
     if (!dialog.open) dialog.showModal();
   };
+  // CV buttons only start their VFX once the level is finished on this visit.
   const unlockCv = () => document.body.classList.add("cv-unlocked");
-  if (sessionStorage.getItem("achievementSeen") === "1") unlockCv();
   window.addEventListener("level-complete", (e) => {
     unlockCv();
     if (sessionStorage.getItem("achievementSeen") === "1") { reopen.hidden = false; return; }
