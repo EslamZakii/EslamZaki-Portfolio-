@@ -1,8 +1,8 @@
-# eslamzakii.github.io
+﻿# EslamZaki-Portfolio
 
 Portfolio of **Eslam Zaki**, Senior Unity Technical Artist (Dubai).
 
-Live: https://eslamzakii.github.io
+Live: https://eslamzakii.github.io/EslamZaki-Portfolio-/
 
 ## What's inside
 - **Three.js water drop**: a `MeshPhysicalMaterial` with transmission, IOR 1.333 and dispersion. Simplex-noise vertex displacement is injected via `onBeforeCompile`, with analytic normals recomputed in the vertex shader. Scroll speed stretches it into a teardrop, and it travels between sections along keyframed anchors.
