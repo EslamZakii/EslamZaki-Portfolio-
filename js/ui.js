@@ -1,33 +1,20 @@
-// Page UI: nav state, mobile menu, reveal-on-scroll, counters, tile spotlight.
-const COUNT_DURATION_MS = 1400;
+// Page UI: HUD menu, reveal-on-scroll, counters, sprite canvases, achievement card.
+import { drawSprite, TROPHY } from "./pixel/sprites.js";
 
-function setupNav() {
-  const nav = document.querySelector(".nav");
+const COUNT_DURATION_MS = 1200;
+const SPRITES = { TROPHY };
+
+function setupMenu() {
   const burger = document.getElementById("burger");
-  const menu = document.querySelector(".nav nav");
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 40);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
+  const nav = document.querySelector(".hud nav");
   const setOpen = (open) => {
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menu.classList.toggle("is-open", open);
-    document.body.style.overflow = open ? "hidden" : "";
+    nav.classList.toggle("is-open", open);
   };
   burger.addEventListener("click", () => setOpen(burger.getAttribute("aria-expanded") !== "true"));
-  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
   window.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
-
-  const links = new Map([...document.querySelectorAll(".nav__links a")].map((a) => [a.getAttribute("href").slice(1), a]));
-  const spy = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      links.forEach((a) => a.classList.remove("is-active"));
-      links.get(entry.target.id)?.classList.add("is-active");
-    }
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 }
 
 function setupReveal() {
@@ -37,47 +24,63 @@ function setupReveal() {
       entry.target.classList.add("is-in");
       io.unobserve(entry.target);
     }
-  }, { threshold: 0.15 });
-  document.querySelectorAll(".reveal").forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 3) * 80}ms`;
-    io.observe(el);
-  });
-}
-
-function animateCount(el) {
-  const end = Number(el.dataset.count);
-  const start = performance.now();
-  const tick = (now) => {
-    const p = Math.min((now - start) / COUNT_DURATION_MS, 1);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 }
 
 function setupCounters() {
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      animateCount(entry.target);
-      io.unobserve(entry.target);
+      const el = entry.target;
+      const end = Number(el.dataset.count);
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / COUNT_DURATION_MS, 1);
+        el.textContent = Math.round(end * p);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      io.unobserve(el);
     }
   }, { threshold: 0.6 });
   document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
 }
 
-function setupSpotlight() {
-  document.querySelectorAll(".tile").forEach((tile) => {
-    tile.addEventListener("pointermove", (e) => {
-      const r = tile.getBoundingClientRect();
-      tile.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      tile.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
+function paintSpriteCanvases() {
+  document.querySelectorAll("canvas[data-sprite]").forEach((c) => {
+    const rows = SPRITES[c.dataset.sprite];
+    if (rows) drawSprite(c.getContext("2d"), rows);
   });
 }
 
-setupNav();
+function setupAchievement() {
+  const dialog = document.getElementById("achievement");
+  const reopen = document.getElementById("show-achievement");
+  const open = (detail = {}) => {
+    const pad = (n) => String(n ?? 0).padStart(2, "0");
+    document.getElementById("ach-coins").textContent = pad(detail.coins ?? document.getElementById("hud-coins").textContent);
+    document.getElementById("ach-total").textContent = pad(detail.total ?? document.querySelectorAll("[data-level]").length);
+    reopen.hidden = false;
+    if (!dialog.open) dialog.showModal();
+  };
+  window.addEventListener("level-complete", (e) => {
+    if (sessionStorage.getItem("achievementSeen") === "1") { reopen.hidden = false; return; }
+    sessionStorage.setItem("achievementSeen", "1");
+    open(e.detail);
+  });
+  reopen.addEventListener("click", () => open());
+  document.getElementById("ach-close").addEventListener("click", () => dialog.close());
+  document.getElementById("ach-replay").addEventListener("click", () => {
+    dialog.close();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+}
+
+setupMenu();
 setupReveal();
 setupCounters();
-setupSpotlight();
+paintSpriteCanvases();
+setupAchievement();
 document.getElementById("year").textContent = new Date().getFullYear();

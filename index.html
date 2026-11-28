@@ -4,279 +4,328 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eslam Zaki — Senior Unity Technical Artist</title>
-  <meta name="description" content="Eslam Zaki — Senior Unity Technical Artist in Dubai. Shaders, real-time VFX, rigging, animation, pipelines and AI-assisted tools. Founder of EZ GAMEZ.">
+  <meta name="description" content="Eslam Zaki — Senior Unity Technical Artist in Dubai. Shaders, real-time VFX, rigging, animation, pipelines and AI-assisted tools. Founder of EZ GAMEZ. 1st place, Arab Youth Center game hackathon.">
   <meta property="og:title" content="Eslam Zaki — Senior Unity Technical Artist">
-  <meta property="og:description" content="Shaders, rigs, VFX and the tools between them.">
-  <meta name="theme-color" content="#07090d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 20 14 30 14 40a18 18 0 0 0 36 0C50 30 42 20 32 4z' fill='%2357e3ff'/%3E%3C/svg%3E">
+  <meta property="og:description" content="A pixel adventure through Egypt — and five years of real-time tech art.">
+  <meta name="theme-color" content="#3a6fd8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='4' height='1' fill='%232b1d0e'/%3E%3Crect x='1' y='1' width='6' height='2' fill='%23f2b632'/%3E%3Crect x='2' y='3' width='4' height='1' fill='%23f2b632'/%3E%3Crect x='3' y='4' width='2' height='2' fill='%23c4861b'/%3E%3Crect x='2' y='6' width='4' height='2' fill='%238b5a2b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
-    { "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    } }
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
 </head>
 <body>
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="fg" aria-hidden="true"></canvas>
 
-  <aside class="hud" aria-label="Render stats">
-    <div class="hud__row"><span>FPS</span><b id="hud-fps">--</b></div>
-    <div class="hud__row"><span>TRIS</span><b id="hud-tris">--</b></div>
-    <div class="hud__row"><span>CALLS</span><b id="hud-calls">--</b></div>
-    <div class="hud__row"><span>IOR</span><b>1.333</b></div>
-    <button class="hud__btn" id="hud-wire" type="button" aria-pressed="false" title="Toggle wireframe (W)">[W] wireframe</button>
-  </aside>
-
-  <header class="nav">
-    <a class="nav__logo" href="#top" aria-label="Eslam Zaki — home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 20 14 30 14 40a18 18 0 0 0 36 0C50 30 42 20 32 4z"/></svg>
-      <span>EZ<em>.ta</em></span>
-    </a>
+  <header class="hud">
+    <a class="hud__player" href="#top" aria-label="Back to top">ESLAM <span class="hud__x">×</span><b>05</b></a>
+    <div class="hud__cell" aria-label="Coins collected"><span class="coin-ico" aria-hidden="true"></span><b id="hud-coins">00</b></div>
+    <div class="hud__cell hud__world">WORLD <b id="hud-world">1-0</b></div>
     <nav aria-label="Main navigation">
-      <ul class="nav__links" id="nav-links">
+      <ul class="hud__nav" id="nav-links">
         <li><a href="#craft">Craft</a></li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#studio">Studio</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#experience">Quests</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--ghost nav__cv" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>CV ↓</a>
-    <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    <div class="hud__cell hud__fps" title="Live frame rate">FPS <b id="hud-fps">--</b></div>
+    <a class="pbtn pbtn--small hud__cv" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>CV</a>
+    <button class="hud__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </header>
 
   <main id="top">
-    <section class="hero" data-drop="hero" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="dot"></span> Dubai, UAE — open to senior tech-art roles</p>
-      <h1 id="hero-title" class="hero__title">
-        <span class="line">Eslam</span>
-        <span class="line line--outline">Zaki</span>
+    <section class="title-screen" aria-labelledby="title">
+      <p class="press">◆ PLAYER 1 · DUBAI, UAE ◆</p>
+      <h1 id="title" class="logo">
+        <span>ESLAM</span>
+        <span>ZAKI</span>
       </h1>
-      <p class="hero__role">Senior Unity Technical Artist</p>
-      <p class="hero__lede">Shaders, rigs, VFX — and the tools in between. Five years of making real-time art look right <em>and</em> run fast across mobile, PC and XR.</p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="#work">See the work</a>
-        <a class="btn btn--ghost" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>Download CV</a>
+      <p class="ribbon">Senior Unity Technical Artist</p>
+      <div class="panel title-screen__panel">
+        <p>Shaders, rigs, VFX, and the tools in between. Five years making real-time art <mark>look right</mark> and <mark>run fast</mark> on mobile, PC and XR.</p>
+        <p class="small">Founder of <b>EZ GAMEZ</b> · <b>1st place</b> Arab Youth Center game hackathon · building with AI.</p>
       </div>
-      <div class="hero__scroll" aria-hidden="true"><span>scroll</span><i></i></div>
-      <code class="hero__code" aria-hidden="true">float drop = fresnel(N, V) * ior;<br>// it's all refraction from here</code>
+      <div class="title-screen__cta">
+        <a class="pbtn" href="#craft">▶ Start</a>
+        <a class="pbtn pbtn--alt" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>⬇ Download CV</a>
+      </div>
+      <p class="blink" aria-hidden="true">SCROLL TO PLAY ▼</p>
     </section>
 
-    <section class="stats" data-drop="stats" aria-label="At a glance">
-      <div class="stat"><b data-count="5">0</b><span>+ years shipping real-time art</span></div>
-      <div class="stat"><b data-count="25">0</b><span>+ projects across VR, AR, mobile &amp; PC</span></div>
-      <div class="stat"><b data-count="60">0</b><span>% best perf gain from optimization passes</span></div>
-      <div class="stat"><b data-count="1">0</b><span>indie studio, founded &amp; run solo</span></div>
+    <section class="stats" aria-label="At a glance">
+      <div class="panel stat"><b data-count="5">0</b><span>+ years of real-time tech art</span></div>
+      <div class="panel stat"><b data-count="25">0</b><span>+ projects across VR, AR, mobile &amp; PC</span></div>
+      <div class="panel stat"><b data-count="60">0</b><span>% best perf gain from optimization</span></div>
+      <div class="panel stat stat--gold"><b data-count="1">0</b><span>st place hackathon trophy</span></div>
     </section>
 
-    <section id="craft" class="craft" data-drop="craft" aria-labelledby="craft-title">
-      <header class="section-head">
-        <span class="section-head__idx">01</span>
-        <h2 id="craft-title">The craft</h2>
-        <p>Where art direction meets the frame budget.</p>
-      </header>
-      <div class="bento">
-        <article class="tile tile--xl reveal">
-          <span class="tile__tag">Shaders · VFX</span>
-          <h3>Pixels that react</h3>
-          <p>Custom URP shaders, Shader Graph networks and particle VFX for games, holograms, LED walls and Quest 3 — tuned until they hold frame rate on target hardware.</p>
-          <div class="tile__graph" aria-hidden="true">
-            <span>UV</span><i></i><span>Noise</span><i></i><span>Fresnel</span><i></i><span>Emission</span>
-          </div>
-        </article>
-        <article class="tile reveal">
-          <span class="tile__tag">Rigging · Animation</span>
-          <h3>Bones that bend right</h3>
-          <p>Maya and Spine 2D rigs, weight painting and game-ready animation — humanoid, creature and UI.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="tile__tag">Optimization</span>
-          <h3>Fast by design</h3>
-          <p>Retopo, atlases, light baking, occlusion and batching. Up to 60% smoother across devices.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="tile__tag">XR</span>
-          <h3>Worlds you stand in</h3>
-          <p>VR/MR for Quest 3, holographic displays and projection installs at GITEX and Expo City.</p>
-        </article>
-        <article class="tile tile--wide tile--accent reveal">
-          <span class="tile__tag">Pipelines · AI tools</span>
-          <h3>Tools that remove the boring part</h3>
-          <p>Maya ⇄ Houdini ⇄ Substance ⇄ Unity pipelines, editor tools, and AI-assisted development that turns days of manual work into a button.</p>
-        </article>
+    <section id="craft" data-level="1-1" aria-labelledby="craft-title">
+      <header class="level"><span class="level__tag">WORLD 1-1</span><h2 id="craft-title">The Craft</h2><p>Where art direction meets the frame budget.</p></header>
+      <div class="grid grid--craft">
+        <article class="panel card reveal"><span class="card__ico">✦</span><h3>Shaders &amp; VFX</h3><p>Custom URP shaders, Shader Graph networks and particle VFX for games, holograms, LED walls and Quest 3, tuned until they hold frame rate on target hardware.</p></article>
+        <article class="panel card reveal"><span class="card__ico">☥</span><h3>Rigging &amp; Animation</h3><p>Maya and Spine 2D rigs, weight painting and game-ready animation: humanoid, creature and UI.</p></article>
+        <article class="panel card reveal"><span class="card__ico">⚡</span><h3>Optimization</h3><p>Retopology, atlases, light baking, occlusion and batching. Up to 60% smoother across devices.</p></article>
+        <article class="panel card reveal"><span class="card__ico">◎</span><h3>XR</h3><p>VR/MR for Quest 3, holographic displays and projection installs at GITEX and Expo City.</p></article>
+        <article class="panel card card--wide card--gold reveal"><span class="card__ico">⚙</span><h3>Pipelines &amp; AI tools</h3><p>Maya ⇄ Houdini ⇄ Substance ⇄ Unity pipelines, editor tools, and AI-assisted development that turns days of manual work into a button.</p></article>
       </div>
     </section>
 
-    <section id="work" class="work" data-drop="work" aria-labelledby="work-title">
-      <header class="section-head">
-        <span class="section-head__idx">02</span>
-        <h2 id="work-title">Featured</h2>
-        <p>Recent things I'm proud of.</p>
-      </header>
+    <section id="work" data-level="1-2" aria-labelledby="work-title">
+      <header class="level"><span class="level__tag">WORLD 1-2</span><h2 id="work-title">Featured</h2><p>Bonus stages I'm proud of.</p></header>
 
-      <article class="feature reveal" id="retarget">
-        <div class="feature__media feature__media--rig" aria-hidden="true">
-          <svg viewBox="0 0 400 300" class="rigviz">
-            <g class="rigviz__src">
-              <circle cx="90" cy="60" r="10"/><line x1="90" y1="70" x2="90" y2="140"/>
-              <line x1="90" y1="85" x2="55" y2="120"/><line x1="90" y1="85" x2="125" y2="120"/>
-              <line x1="90" y1="140" x2="70" y2="210"/><line x1="90" y1="140" x2="110" y2="210"/>
-              <circle cx="90" cy="85" r="4"/><circle cx="90" cy="140" r="4"/><circle cx="55" cy="120" r="4"/><circle cx="125" cy="120" r="4"/><circle cx="70" cy="210" r="4"/><circle cx="110" cy="210" r="4"/>
-            </g>
-            <g class="rigviz__links">
-              <path d="M90 85 C 200 60, 220 120, 300 150"/>
-              <path d="M90 140 C 190 160, 230 150, 255 158"/>
-              <path d="M70 210 C 180 250, 230 240, 250 215"/>
-              <path d="M110 210 C 200 230, 300 250, 345 215"/>
-              <path d="M90 60 C 180 30, 300 80, 350 120"/>
-            </g>
-            <g class="rigviz__dst">
-              <line x1="250" y1="155" x2="330" y2="148"/><line x1="330" y1="148" x2="352" y2="120"/>
-              <line x1="255" y1="158" x2="250" y2="215"/><line x1="270" y1="156" x2="275" y2="215"/>
-              <line x1="320" y1="150" x2="320" y2="215"/><line x1="335" y1="148" x2="345" y2="215"/>
-              <circle cx="352" cy="118" r="8"/><circle cx="300" cy="150" r="4"/><circle cx="250" cy="215" r="4"/><circle cx="345" cy="215" r="4"/><circle cx="275" cy="215" r="4"/><circle cx="320" cy="215" r="4"/>
-            </g>
-            <text x="60" y="270">humanoid</text><text x="268" y="270">quadruped</text>
-          </svg>
-        </div>
+      <article class="panel feature reveal">
+        <div class="feature__media feature__media--trophy" aria-hidden="true"><canvas class="sprite-canvas" data-sprite="TROPHY" width="16" height="16"></canvas><span>1ST</span></div>
         <div class="feature__body">
-          <span class="chip chip--ai">AI-assisted · Unity editor tool</span>
-          <h3>RetargetStudio</h3>
-          <p>An animation retargeting tool I built for Unity with AI pair-programming. It reads any skeleton (humanoid, quadruped or generic), auto-maps the bones, solves with FK/IK, previews live, and bakes clean animation clips in batches.</p>
-          <ul class="spec">
-            <li><b>Auto Setup → Bake</b> one-click flow</li>
-            <li><b>Rig detection</b> + bone-name matching</li>
-            <li><b>FK / IK / body solvers</b>, mapping graph</li>
-            <li><b>Live preview</b> with depth grid / plane</li>
+          <span class="chip chip--gold">★ Winner · Mentored by Future Games</span>
+          <h3>Arab Youth Center Game Hackathon</h3>
+          <p>We took <b>1st place</b> at the Arab Youth Center game hackathon in Dubai, with Future Games mentoring us throughout.</p>
+          <ul class="bullets">
+            <li><b>My role:</b> Technical Artist &amp; Game Developer.</li>
+            <li>Owned the art pipeline, shaders, real-time VFX, lighting and asset integration.</li>
+            <li>Built core Unity (C#) gameplay and took the game from concept to a polished, playable prototype and pitch inside the time limit.</li>
+            <li>Iterated on mentor feedback on design, scope and game feel.</li>
           </ul>
-          <p class="note">What used to take hours per clip now takes minutes. I use AI in my recent roles the same way: to speed up tooling and production, while I own the decisions.</p>
+          <a class="pbtn pbtn--small" href="https://drive.google.com/file/d/1uJRZ5u4cwIWU9m4swFVsMgedESdNj_4T/view?usp=sharing" target="_blank" rel="noopener">▶ Watch the game</a>
         </div>
       </article>
 
-      <article class="feature feature--flip reveal">
+      <article class="panel feature feature--flip reveal" id="retarget">
+        <div class="feature__media feature__media--rig" aria-hidden="true">
+          <svg viewBox="0 0 200 150" class="rigviz" shape-rendering="crispEdges">
+            <g class="rigviz__src"><rect x="42" y="20" width="10" height="10"/><rect x="46" y="30" width="2" height="40"/><rect x="28" y="40" width="38" height="2"/><rect x="36" y="70" width="2" height="34"/><rect x="56" y="70" width="2" height="34"/><rect x="36" y="70" width="22" height="2"/></g>
+            <g class="rigviz__dst"><rect x="120" y="70" width="44" height="2"/><rect x="164" y="58" width="10" height="10"/><rect x="120" y="70" width="2" height="34"/><rect x="132" y="70" width="2" height="34"/><rect x="150" y="70" width="2" height="34"/><rect x="162" y="70" width="2" height="34"/></g>
+            <g class="rigviz__links"><rect x="66" y="40" width="54" height="2"/><rect x="58" y="96" width="62" height="2"/></g>
+            <text x="24" y="130">HUMANOID</text><text x="116" y="130">QUADRUPED</text>
+          </svg>
+        </div>
+        <div class="feature__body">
+          <span class="chip chip--lapis">AI-assisted · Unity editor tool</span>
+          <h3>RetargetStudio</h3>
+          <p>An animation retargeting tool I built for Unity with AI pair-programming. It reads any skeleton (humanoid, quadruped or generic), auto-maps the bones, solves with FK/IK, previews live and bakes clean clips in batches.</p>
+          <ul class="bullets">
+            <li><b>Auto Setup → Bake</b> one-click flow</li>
+            <li>Rig detection and bone-name matching</li>
+            <li>FK / IK / body solvers and an editable mapping graph</li>
+            <li>Live preview with a depth grid or plane</li>
+          </ul>
+          <p class="small">Hours per clip became minutes. I use AI the same way in my recent jobs: to speed up tooling and production while I own the decisions.</p>
+        </div>
+      </article>
+
+      <article class="panel feature reveal">
         <a class="feature__media" href="https://eslamzakii.github.io/EzGamezStudio/#games" target="_blank" rel="noopener">
           <img src="https://eslamzakii.github.io/EzGamezStudio/assets/space-cleaner.webp" alt="Space Cleaner: two ships linked by a red laser in an asteroid field" width="800" height="450" loading="lazy">
-          <span class="feature__badge">In development</span>
+          <span class="badge">In development</span>
         </a>
         <div class="feature__body">
           <span class="chip">EZ GAMEZ · solo dev</span>
           <h3>Space Cleaner</h3>
           <p>Fly two ships at once, link them with a laser and sweep the asteroid field clean. Easy to learn in seconds, brutal to perfect, with endless waves, combo scoring and power cells.</p>
           <p>I do everything: design, C# gameplay and co-op networking, art, rigging, animation, shaders, VFX, UI and the studio website.</p>
-          <a class="link-arrow" href="https://eslamzakii.github.io/EzGamezStudio/#games" target="_blank" rel="noopener">Visit EZ GAMEZ</a>
+          <a class="pbtn pbtn--small" href="https://eslamzakii.github.io/EzGamezStudio/" target="_blank" rel="noopener">Visit EZ GAMEZ</a>
         </div>
       </article>
+    </section>
 
-      <div class="mini-grid">
-        <article class="mini reveal">
-          <span class="chip">Course · Team game</span>
-          <h3>Future Games</h3>
-          <p>Completed a game development course with Future Games and shipped a playable game with my team.</p>
-          <a class="link-arrow" href="https://drive.google.com/file/d/1uJRZ5u4cwIWU9m4swFVsMgedESdNj_4T/view?usp=sharing" target="_blank" rel="noopener">Watch gameplay</a>
-        </article>
-        <article class="mini reveal">
-          <span class="chip">Hackathon · Dubai</span>
-          <h3>Arab Youth Center Hackathon</h3>
-          <p>Concepted, prototyped and pitched an interactive game experience under hackathon time pressure, with a multidisciplinary team.</p>
-        </article>
-        <article class="mini reveal">
-          <span class="chip">Steam</span>
-          <h3>Car War Legends</h3>
-          <p>Led the 3D art team. Built VFX, Shader Graph work and the Maya-to-Unity animation export pipeline.</p>
-          <a class="link-arrow" href="https://store.steampowered.com/app/1918930/Car_War_Legends/" target="_blank" rel="noopener">Steam page</a>
-        </article>
+    <section id="experience" data-level="1-3" aria-labelledby="exp-title">
+      <header class="level"><span class="level__tag">WORLD 1-3</span><h2 id="exp-title">Quest Log</h2><p>Every job, with full responsibilities. Tap a quest to open it.</p></header>
+      <div class="quests">
+        <details class="panel quest reveal" open>
+          <summary><span class="quest__when">2026 → NOW</span><span class="quest__title">Founder &amp; Solo Developer</span><span class="quest__org">EZ GAMEZ · Dubai</span></summary>
+          <ul class="bullets">
+            <li>Founded EZ GAMEZ, an independent studio built on the philosophy "Easy to play. Hard to master." — fair, skill-driven games with no pay-to-win.</li>
+            <li>Building Space Cleaner (in development), a dual-ship arcade game where two ships linked by a laser sweep asteroid fields, with endless waves, combo scoring and power-cell upgrades.</li>
+            <li>Own every discipline end-to-end: game design, C# gameplay programming, 3D/2D art, rigging, animation, shaders, real-time VFX, UI/UX, lighting, optimization, multiplayer (Photon co-op), builds and marketing.</li>
+            <li>Designed and shipped the studio website (HTML/CSS/JS + Three.js) with an interactive in-browser mini-game, and run playtests to tune game feel.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">JAN 2026 → NOW</span><span class="quest__title">Senior Unity Technical Artist</span><span class="quest__org">Option 1 Group (ODS Labs) · Expo City Dubai</span></summary>
+          <ul class="bullets">
+            <li>Design, build, and optimise real-time Unity content for live event activations, exhibitions, and corporate launches delivered through ODS Labs' immersive hardware ecosystem — Dragon O volumetric displays, Holobox, Hypervsn, LED Sphere, Transparent OLED, Kinetic Lights, and Interactive 3D AI Avatars.</li>
+            <li>Contribute as a core member of the R&amp;D team, prototyping new creative formats and interactive experiences that fuse mixed reality, volumetric capture, generative AI, real-time 3D presentation, and metaverse into scalable event content pipelines.</li>
+            <li>Author custom URP shaders, Shader Graph networks, and real-time VFX tailored for LED-wall virtual production, holographic content, and interactive brand installations, balancing visual impact with runtime performance on event-grade hardware.</li>
+            <li>Develop immersive XR applications for Meta Quest 3, mixed reality headsets, and projection-based installations, supporting GITEX, Expo City, and enterprise activations across the GCC.</li>
+            <li>Build and maintain modular asset pipelines between Autodesk Maya, Substance Painter, Houdini, ZBrush, and Unity, enabling the 3D and creative teams to iterate rapidly while preserving art direction and performance budgets.</li>
+            <li>Use AI-assisted development (Claude, ChatGPT) to accelerate tooling and production — e.g. built RetargetStudio, a Unity editor tool that auto-detects humanoid, quadruped and generic rigs, maps bones and bakes retargeted animation clips.</li>
+            <li>Partner with hardware engineers, creative directors, and software developers to integrate sensors, motion tracking, RFID interactions, and AI-driven logic into Unity experiences.</li>
+            <li>Prototype generative and AI-powered experiences (AI photo booths, interactive avatars, conversational 3D characters), translating R&amp;D concepts into production-ready installations at flagship UAE events.</li>
+            <li>Document technical art tooling, pipelines, and best practices, accelerating onboarding and ensuring consistent quality across ODS Labs, ODS Films, and ODS Creatives.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">APR 2025 → NOW</span><span class="quest__title">Senior Unity Technical Artist</span><span class="quest__org">EduVR · Dubai</span></summary>
+          <ul class="bullets">
+            <li>Created and optimized 2D/3D game assets for real-time applications in Unity across mobile, PC, and XR platforms (Quest 3, VR/MR), ensuring high visual fidelity and optimized performance.</li>
+            <li>Rigged and animated 3D characters and props using Autodesk Maya and Spine 2D for immersive XR/VR experiences.</li>
+            <li>Developed real-time VFX in Unity using Particle System and Shaders, aligned with art direction while maintaining performance on Quest 3 and MR/VR devices.</li>
+            <li>Contributed to coding tasks and AI-driven problem-solving, supporting smooth asset integration and cross-platform performance.</li>
+            <li>Implemented and optimized real-time rendering techniques, including lighting setups and shader workflows, for XR environments.</li>
+            <li>Collaborated with artists, designers, and developers to troubleshoot technical art issues, ensuring efficient pipelines and stable XR content delivery.</li>
+            <li>Maintained and optimized development pipelines for mobile, PC, and Quest 3 for cross-platform performance and scalability.</li>
+            <li>Authored documentation for technical art tools and pipelines, improving team-wide adoption across XR projects.</li>
+            <li>Led the 3D art team, overseeing delivery of game-ready assets aligned with XR/VR requirements and performance benchmarks.</li>
+            <li>Designed interactive game levels and immersive environments optimized for Quest 3 and adaptable to Apple Vision Pro, HoloLens, and other MR platforms.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">OCT 2024 → NOW</span><span class="quest__title">Senior Unity Technical Artist</span><span class="quest__org">Digital Pen · Saudi Arabia (remote)</span></summary>
+          <ul class="bullets">
+            <li>Created and optimized 2D/3D game assets for mobile and PC platforms, ensuring high visual integrity and performance.</li>
+            <li>Rigged and animated 3D characters and props using Autodesk Maya and Spine 2D.</li>
+            <li>Developed real-time VFX in Unity using Particle System and Shaders, aligned with art direction while keeping performance optimized.</li>
+            <li>Contributed to coding tasks and AI-driven problem-solving, improving in-game asset integration and performance by 40%.</li>
+            <li>Implemented and optimized real-time rendering techniques, including lighting setups and shader workflows.</li>
+            <li>Collaborated with artists, designers, and developers to troubleshoot technical issues and keep pipelines stable.</li>
+            <li>Maintained and optimized mobile and PC development pipelines for consistent cross-platform quality.</li>
+            <li>Authored comprehensive documentation for technical art features and tools.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">APR 2022 → NOV 2024</span><span class="quest__title">Unity Technical Artist</span><span class="quest__org">Nahdet Misr Publishing Group · Egypt</span></summary>
+          <ul class="bullets">
+            <li>Created and optimized 2D/3D assets for educational games across VR, AR, WebGL, PC, and mobile.</li>
+            <li>Rigged and animated characters and props using Spine 2D and Autodesk Maya for Unity pipelines.</li>
+            <li>Developed real-time VFX in Unity using Particle System and Shaders while optimizing performance.</li>
+            <li>Contributed to coding tasks and AI-driven problem-solving, improving asset integration workflows.</li>
+            <li>Implemented real-time rendering techniques and optimized lighting, improving cross-platform performance by 60%.</li>
+            <li>Collaborated with artists, designers, and developers to troubleshoot technical issues and ensure cross-platform compatibility.</li>
+            <li>Developed and optimized AR/VR experiences using Unity's XR Toolkit and related SDKs for immersive learning.</li>
+            <li>Analyzed and resolved technical issues in AR/VR/WebGL applications across devices.</li>
+            <li>Authored clear documentation for technical art tools and features.</li>
+            <li>Contributed to the R&amp;D team, providing Unity 3D technical solutions for instructional designers.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">JAN → APR 2024</span><span class="quest__title">Unity Technical Artist</span><span class="quest__org">FitNot · Egypt (project-based)</span></summary>
+          <ul class="bullets">
+            <li>Rigged and weight-painted 3D assets; authored animations that elevated stylization and player feel.</li>
+            <li>Built production shaders and real-time VFX, improving visual fidelity within performance budgets.</li>
+            <li>Optimized geometry, textures, and materials; executed light baking for 20% smoother cross-device gameplay.</li>
+            <li>Directed 3D modelers to deliver game-ready assets aligned with pipeline and quality standards.</li>
+            <li>Integrated art assets into Unity and verified implementation, prefab setup, and runtime behavior.</li>
+            <li>Collaborated with developers to implement and tune shaders and VFX.</li>
+            <li>Designed levels and gameplay patterns that increased player interaction and engagement.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">MAY → JUL 2023</span><span class="quest__title">VFX Artist</span><span class="quest__org">Bananas XR · Germany (project-based)</span></summary>
+          <ul class="bullets">
+            <li>Created VFX for projectiles, explosions, and impact feedback in a VR first-person shooter.</li>
+            <li>Developed custom Unity shaders, including interactive shield effects.</li>
+            <li>Optimized VFX for VR headsets, balancing fidelity with frame-rate stability for 20% smoother gameplay.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">MAR → MAY 2023</span><span class="quest__title">Unity Technical Artist</span><span class="quest__org">Arcon · Dubai (project-based)</span></summary>
+          <ul class="bullets">
+            <li>Optimized lighting setups and light baking to improve visual quality and performance across VR platforms.</li>
+            <li>Collaborated with 3D artists to resolve overlapping UVs and meet visual standards.</li>
+            <li>Developed custom shaders and real-time VFX in Unity, balancing aesthetics with VR performance.</li>
+            <li>Performed retopology on 3D assets for better performance in immersive VR environments.</li>
+            <li>Designed VR levels and gameplay patterns for an educational science experience.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">JUL → OCT 2022</span><span class="quest__title">Unity Technical Artist</span><span class="quest__org">Dosos X</span></summary>
+          <ul class="bullets">
+            <li>Created optimized 3D assets and performed retopology for PC game environments.</li>
+            <li>Designed and lit game scenes for cohesive aesthetics.</li>
+            <li>Animated assets in Unity Timeline following storyboards.</li>
+            <li>Developed custom shaders to elevate animations and visual effects.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">MAY → OCT 2022</span><span class="quest__title">Unity Technical Artist</span><span class="quest__org">D2D Art · Dubai (remote)</span></summary>
+          <ul class="bullets">
+            <li>Performed retopology on 3D assets for Kinect-based game environments.</li>
+            <li>Rigged and weight-painted 3D assets for accurate deformation with Kinect motion tracking.</li>
+            <li>Created animations tailored for Kinect gameplay.</li>
+          </ul>
+        </details>
+        <details class="panel quest reveal">
+          <summary><span class="quest__when">OCT 2021 → MAR 2022</span><span class="quest__title">Unity Developer</span><span class="quest__org">Nahdet Misr Publishing Group · Egypt</span></summary>
+          <ul class="bullets">
+            <li>Developed educational 2D games in Unity, including oral reading, silent reading and a Grade 3 math tracing game.</li>
+            <li>Rigged and animated characters and assets using Spine 2D.</li>
+            <li>Established asset export guidelines with graphic designers for consistent Unity integration.</li>
+            <li>Managed end-to-end development from concept to delivery, on schedule.</li>
+            <li>Provided Unity 3D technical solutions to instructional designers as part of the R&amp;D team.</li>
+            <li>Supported technical art tasks including asset optimization and integration troubleshooting.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
-    <section id="studio" class="studio" data-drop="studio" aria-labelledby="studio-title">
-      <div class="studio__inner reveal">
-        <img class="studio__logo" src="https://eslamzakii.github.io/EzGamezStudio/assets/logo.webp" alt="EZ GAMEZ logo" width="120" height="120" loading="lazy">
-        <div>
-          <span class="section-head__idx">03</span>
-          <h2 id="studio-title">EZ GAMEZ</h2>
-          <p class="studio__tag">Easy to play. Hard to master.</p>
-          <p>My independent studio. One rule: games you can learn in ten seconds and spend years mastering. No pay-to-win, ever. I'm the whole team, from first prototype to final polish.</p>
-          <a class="btn btn--primary" href="https://eslamzakii.github.io/EzGamezStudio/" target="_blank" rel="noopener">Studio site</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="exp" data-drop="experience" aria-labelledby="exp-title">
-      <header class="section-head">
-        <span class="section-head__idx">04</span>
-        <h2 id="exp-title">Experience</h2>
-        <p>Studios, labs and publishers I've shipped with.</p>
-      </header>
-      <ol class="timeline">
-        <li class="reveal"><time>2026 — now</time><div><h3>Founder &amp; Solo Developer</h3><p class="org">EZ GAMEZ · Dubai</p><p>Building Space Cleaner end-to-end: design, code, art, tech art and marketing.</p></div></li>
-        <li class="reveal"><time>Jan 2026 — now</time><div><h3>Senior Unity Technical Artist</h3><p class="org">Option 1 Group (ODS Labs) · Expo City Dubai</p><p>Real-time content for holographic displays, LED spheres and XR activations. R&amp;D on generative-AI experiences. AI-assisted tooling.</p></div></li>
-        <li class="reveal"><time>Apr 2025 — now</time><div><h3>Senior Unity Technical Artist</h3><p class="org">EduVR · Dubai</p><p>Led the 3D art team. Quest 3 / MR assets, VFX, rendering and level design.</p></div></li>
-        <li class="reveal"><time>Oct 2024 — now</time><div><h3>Senior Unity Technical Artist</h3><p class="org">Digital Pen · Saudi Arabia (remote)</p><p>Mobile and PC game art, VFX and pipelines. 40% perf improvement.</p></div></li>
-        <li class="reveal"><time>2022 — 2024</time><div><h3>Unity Technical Artist</h3><p class="org">Nahdet Misr Publishing Group · Egypt</p><p>Educational VR / AR / WebGL games. R&amp;D team. 60% smoother cross-platform performance.</p></div></li>
-        <li class="reveal"><time>2022 — 2024</time><div><h3>Project-based Tech Art &amp; VFX</h3><p class="org">FitNot · Bananas XR · Arcon · Dosos X · D2D Art</p><p>Rigging, shaders, VR shooter VFX, Kinect animation, light baking and retopology.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="archive" data-drop="archive" aria-labelledby="archive-title">
-      <header class="section-head">
-        <span class="section-head__idx">05</span>
-        <h2 id="archive-title">Project archive</h2>
-        <p>More shipped work, with links.</p>
-      </header>
-      <ul class="archive__list">
-        <li><a href="https://apps.apple.com/ie/app/fananees-run/id1237115227" target="_blank" rel="noopener"><span>Fananees Run</span><em>Mobile · rigging, shaders, VFX</em><i>↗</i></a></li>
-        <li><a href="https://youtu.be/mQrmeD50knU" target="_blank" rel="noopener"><span>Sci-Fi VR Library</span><em>VR · environment, VFX, lighting</em><i>↗</i></a></li>
-        <li><a href="https://drive.google.com/file/d/10uXZetynEUZv-6GhoTAU96Lx2asx0Fg0/view" target="_blank" rel="noopener"><span>VR Cyber Security</span><em>VR serious game · GDD, levels, baking</em><i>↗</i></a></li>
-        <li><a href="https://www.youtube.com/watch?v=JNcugIv3hig" target="_blank" rel="noopener"><span>VR Car Customization</span><em>VR · real-time paint &amp; decals</em><i>↗</i></a></li>
-        <li><a href="https://www.youtube.com/watch?v=nqcmnpKSQho" target="_blank" rel="noopener"><span>VR First-Person Shooter</span><em>VR · projectile &amp; shield VFX</em><i>↗</i></a></li>
-        <li><a href="https://eslamzaki.itch.io/workbrakesystem" target="_blank" rel="noopener"><span>Braking System Sim</span><em>WebGL · mechanical rigging</em><i>↗</i></a></li>
-        <li><a href="https://drive.google.com/file/d/1YTTUou2nojK3e7UEGjGh_TwizdWgRbiY/view" target="_blank" rel="noopener"><span>VR Construction Safety</span><em>VR serious game · hazard VFX</em><i>↗</i></a></li>
-        <li><a href="https://play.google.com/store/apps/details?id=net.mbc.jump4it&amp;hl=en" target="_blank" rel="noopener"><span>Fananees Jump</span><em>Mobile · tech art &amp; optimization</em><i>↗</i></a></li>
-        <li><a href="https://drive.google.com/file/d/181Yt0-krNXMd6VrIjLikFabN4ItBS-SX/view" target="_blank" rel="noopener"><span>VR Medical Lab</span><em>VR · levels, lighting, UI</em><i>↗</i></a></li>
-        <li><a href="https://drive.google.com/file/d/1q-u-fDWfKw-Gaugc9aNl4WP3JPLjwpRN/view" target="_blank" rel="noopener"><span>VR Crisis Management</span><em>VR · rigging, Spine UI, art direction</em><i>↗</i></a></li>
+    <section id="archive" data-level="1-4" aria-labelledby="archive-title">
+      <header class="level"><span class="level__tag">WORLD 1-4</span><h2 id="archive-title">Project Archive</h2><p>More shipped stages, with links.</p></header>
+      <ul class="panel archive">
+        <li><a href="https://store.steampowered.com/app/1918930/Car_War_Legends/" target="_blank" rel="noopener"><span>Car War Legends</span><em>Steam · led 3D art, VFX</em></a></li>
+        <li><a href="https://apps.apple.com/ie/app/fananees-run/id1237115227" target="_blank" rel="noopener"><span>Fananees Run</span><em>Mobile · rigging, shaders, VFX</em></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=net.mbc.jump4it&amp;hl=en" target="_blank" rel="noopener"><span>Fananees Jump</span><em>Mobile · tech art</em></a></li>
+        <li><a href="https://youtu.be/mQrmeD50knU" target="_blank" rel="noopener"><span>Sci-Fi VR Library</span><em>VR · environment, VFX</em></a></li>
+        <li><a href="https://drive.google.com/file/d/10uXZetynEUZv-6GhoTAU96Lx2asx0Fg0/view" target="_blank" rel="noopener"><span>VR Cyber Security</span><em>VR serious game</em></a></li>
+        <li><a href="https://www.youtube.com/watch?v=JNcugIv3hig" target="_blank" rel="noopener"><span>VR Car Customization</span><em>VR · paint &amp; decals</em></a></li>
+        <li><a href="https://www.youtube.com/watch?v=nqcmnpKSQho" target="_blank" rel="noopener"><span>VR First-Person Shooter</span><em>VR · shield VFX</em></a></li>
+        <li><a href="https://eslamzaki.itch.io/workbrakesystem" target="_blank" rel="noopener"><span>Braking System Sim</span><em>WebGL · rigging</em></a></li>
+        <li><a href="https://drive.google.com/file/d/1YTTUou2nojK3e7UEGjGh_TwizdWgRbiY/view" target="_blank" rel="noopener"><span>VR Construction Safety</span><em>VR · hazard VFX</em></a></li>
+        <li><a href="https://drive.google.com/file/d/181Yt0-krNXMd6VrIjLikFabN4ItBS-SX/view" target="_blank" rel="noopener"><span>VR Medical Lab</span><em>VR · levels, UI</em></a></li>
       </ul>
     </section>
 
-    <section class="tools" data-drop="tools" aria-labelledby="tools-title">
-      <header class="section-head">
-        <span class="section-head__idx">06</span>
-        <h2 id="tools-title">Toolbox</h2>
-      </header>
-      <div class="marquee" aria-hidden="true"><div class="marquee__track">
-        <span>Unity</span><span>Shader Graph</span><span>HLSL</span><span>Maya</span><span>Houdini</span><span>ZBrush</span><span>Substance Painter</span><span>Spine 2D</span><span>Marmoset</span><span>C#</span><span>Photon</span><span>Claude Code</span><span>ChatGPT</span><span>Meshy AI</span><span>Midjourney</span><span>Three.js</span>
-        <span>Unity</span><span>Shader Graph</span><span>HLSL</span><span>Maya</span><span>Houdini</span><span>ZBrush</span><span>Substance Painter</span><span>Spine 2D</span><span>Marmoset</span><span>C#</span><span>Photon</span><span>Claude Code</span><span>ChatGPT</span><span>Meshy AI</span><span>Midjourney</span><span>Three.js</span>
-      </div></div>
-      <p class="sr-only">Tools: Unity, Shader Graph, HLSL, Maya, Houdini, ZBrush, Substance Painter, Spine 2D, Marmoset Toolbag, C#, Photon, Claude Code, ChatGPT, Meshy AI, Midjourney, Three.js.</p>
-      <div class="edu reveal">
-        <div><h3>Diploma in Game Art</h3><p>Information Technology Institute (ITI), Egypt · 2020 · Ubisoft certificate</p></div>
-        <div><h3>Game Development Course</h3><p>Future Games</p></div>
-        <div><h3>B.Sc. Computer Science</h3><p>Misr Higher Institute for Computer Science · 2017</p></div>
+    <section id="inventory" data-level="1-5" aria-labelledby="inv-title">
+      <header class="level"><span class="level__tag">WORLD 1-5</span><h2 id="inv-title">Inventory</h2><p>Tools, certificates and training.</p></header>
+      <ul class="inventory">
+        <li>Unity</li><li>Shader Graph</li><li>HLSL</li><li>C#</li><li>Maya</li><li>Houdini</li><li>ZBrush</li><li>Substance</li><li>Spine 2D</li><li>Marmoset</li><li>Photon</li><li>Three.js</li><li>Claude Code</li><li>ChatGPT</li><li>Meshy AI</li><li>Midjourney</li>
+      </ul>
+      <div class="grid grid--certs">
+        <article class="panel card card--gold reveal"><span class="card__ico">★</span><h3>1st Place · Game Hackathon</h3><p>Arab Youth Center, Dubai, mentored by Future Games. Role: Technical Artist &amp; Game Developer.</p></article>
+        <article class="panel card reveal"><span class="card__ico">✎</span><h3>Diploma in Game Art</h3><p>Information Technology Institute (ITI), Egypt · 2020 · Ubisoft certificate</p></article>
+        <article class="panel card reveal"><span class="card__ico">⌘</span><h3>B.Sc. Computer Science</h3><p>Misr Higher Institute for Computer Science · 2017</p></article>
       </div>
     </section>
 
-    <section id="contact" class="contact" data-drop="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="contact__title">Let's make something<br><span>that looks right &amp; runs fast.</span></h2>
-      <a class="contact__mail" href="mailto:Eslamzakiiv@gmail.com">Eslamzakiiv@gmail.com</a>
-      <ul class="contact__links">
-        <li><a href="https://www.linkedin.com/in/eslam-zakiiv" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://www.artstation.com/ezakiiv" target="_blank" rel="noopener">ArtStation</a></li>
-        <li><a href="https://github.com/EslamZakii" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://eslamzakii.github.io/EzGamezStudio/" target="_blank" rel="noopener">EZ GAMEZ</a></li>
-      </ul>
+    <section id="contact" class="contact" data-level="1-6" aria-labelledby="contact-title">
+      <header class="level"><span class="level__tag">FINAL STAGE</span><h2 id="contact-title">Player 2, join?</h2></header>
+      <div class="panel contact__panel">
+        <p>Let's make something that looks right and runs fast.</p>
+        <a class="contact__mail" href="mailto:Eslamzakiiv@gmail.com">Eslamzakiiv@gmail.com</a>
+        <ul class="contact__links">
+          <li><a class="pbtn pbtn--small" href="https://www.linkedin.com/in/eslam-zakiiv" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="pbtn pbtn--small" href="https://www.artstation.com/ezakiiv" target="_blank" rel="noopener">ArtStation</a></li>
+          <li><a class="pbtn pbtn--small" href="https://github.com/EslamZakii" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="pbtn pbtn--small" href="https://eslamzakii.github.io/EzGamezStudio/" target="_blank" rel="noopener">EZ GAMEZ</a></li>
+        </ul>
+      </div>
     </section>
+
+    <footer class="foot">
+      <span>© <span id="year">2026</span> Eslam Zaki · all pixel art hand-made</span>
+      <button class="pbtn pbtn--small" id="show-achievement" type="button" hidden>🏆 Achievement</button>
+    </footer>
   </main>
 
-  <footer class="foot">
-    <span>© <span id="year">2026</span> Eslam Zaki</span>
-    <span>Rendered live with Three.js · press <kbd>W</kbd> for wireframe</span>
-  </footer>
+  <dialog class="achievement" id="achievement" aria-labelledby="ach-title">
+    <div class="panel achievement__card">
+      <p class="achievement__kicker">★ ACHIEVEMENT UNLOCKED ★</p>
+      <canvas class="sprite-canvas achievement__trophy" data-sprite="TROPHY" width="16" height="16" aria-hidden="true"></canvas>
+      <h2 id="ach-title">Explorer of Giza</h2>
+      <p>You've seen the whole site! Thank you for visiting. I hope we made an adventure together.</p>
+      <p class="achievement__score">COINS <b id="ach-coins">00</b> / <span id="ach-total">00</span></p>
+      <div class="achievement__actions">
+        <a class="pbtn pbtn--small" href="mailto:Eslamzakiiv@gmail.com">Say hi</a>
+        <button class="pbtn pbtn--small pbtn--alt" id="ach-replay" type="button">↺ Play again</button>
+        <button class="pbtn pbtn--small pbtn--alt" id="ach-close" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
 
-  <script type="module" src="js/scene.js"></script>
+  <script type="module" src="js/pixel/world.js"></script>
   <script type="module" src="js/ui.js"></script>
 </body>
 </html>
