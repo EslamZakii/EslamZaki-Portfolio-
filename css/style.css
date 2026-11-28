@@ -129,7 +129,7 @@ section { padding: clamp(5rem, 3rem + 6vw, 8rem) var(--pad-x) 0; max-width: 78re
 @keyframes blink { 50% { opacity: 0; } }
 
 /* ===== Stats ===== */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); padding-top: 3rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding-top: 3rem; }
 .stat { display: flex; flex-direction: column; gap: 0.5rem; }
 .stat b { font: 400 clamp(1.6rem, 1rem + 2vw, 2.6rem)/1 var(--f-pixel); color: var(--lapis); }
 .stat--gold { background: var(--gold); }
@@ -201,7 +201,7 @@ section { padding: clamp(5rem, 3rem + 6vw, 8rem) var(--pad-x) 0; max-width: 78re
 .contact__panel { max-width: 44rem; }
 .contact__mail { display: inline-block; font: 400 clamp(0.7rem, 0.5rem + 1vw, 1.2rem)/1.4 var(--f-pixel); color: var(--lapis); word-break: break-all; margin: 0.4rem 0 1rem; }
 .contact__links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; }
-.foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 2rem var(--pad-x) 1.5rem; max-width: 78rem; margin: 0 auto; font: 400 0.55rem/1.6 var(--f-pixel); color: #fff; text-shadow: 2px 2px 0 var(--k); }
+.foot { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 2rem var(--pad-x) 1.5rem; max-width: 78rem; margin: 0 auto; font: 400 0.55rem/1.6 var(--f-pixel); color: #fff; text-shadow: 2px 2px 0 var(--k); }
 
 /* ===== Achievement card ===== */
 .achievement { border: 0; padding: 0; background: transparent; width: min(90vw, 30rem); max-width: none; overflow: visible; }
@@ -235,7 +235,6 @@ section { padding: clamp(5rem, 3rem + 6vw, 8rem) var(--pad-x) 0; max-width: 78re
 @media (max-width: 1024px) {
   .grid--craft { grid-template-columns: repeat(2, 1fr); }
   .card--wide { grid-column: span 2; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
   .hud__fps { display: none; }
 }
 @media (max-width: 760px) {
@@ -259,7 +258,7 @@ section { padding: clamp(5rem, 3rem + 6vw, 8rem) var(--pad-x) 0; max-width: 78re
 @media (max-width: 480px) {
   .grid--craft { grid-template-columns: 1fr; }
   .card--wide { grid-column: span 1; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr; }
   .hud__player { font-size: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {

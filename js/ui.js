@@ -37,7 +37,7 @@ function setupCounters() {
       const start = performance.now();
       const tick = (now) => {
         const p = Math.min((now - start) / COUNT_DURATION_MS, 1);
-        el.textContent = Math.round(end * p);
+        el.textContent = Math.round(end * p) + (el.dataset.suffix ?? "");
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -86,4 +86,3 @@ setupReveal();
 setupCounters();
 paintSpriteCanvases();
 setupAchievement();
-document.getElementById("year").textContent = new Date().getFullYear();
