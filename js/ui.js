@@ -81,7 +81,40 @@ function setupAchievement() {
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 }
 
+const COPY_FEEDBACK_MS = 2000;
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Fallback for browsers/contexts without the async clipboard API.
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  }
+}
+
+function setupCopyButtons() {
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener("click", async () => {
+      const ok = await copyText(btn.dataset.copy);
+      btn.textContent = ok ? "✓ Email copied!" : btn.dataset.copy;
+      setTimeout(() => { btn.textContent = label; }, COPY_FEEDBACK_MS);
+    });
+  });
+}
+
 setupMenu();
+setupCopyButtons();
 setupReveal();
 setupCounters();
 paintSpriteCanvases();
