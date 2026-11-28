@@ -3,9 +3,9 @@
 //   #bg  — sky, sun, clouds, pyramids, dunes, temples (behind content)
 //   #fg  — ground, hieroglyph blocks, coins, hero, ankh goal (in front, bottom strip)
 import * as THREE from "three";
-import { spriteCanvas, HERO_IDLE, HERO_RUN_A, HERO_RUN_B, HERO_JUMP, BLOCK, TROPHY_BLOCK } from "./sprites.js";
-import { createVfx } from "./vfx.js";
-import { paintSky, paintSun, paintClouds, paintPyramids, paintDunes, paintTemples, paintGround, paintAnkh } from "./painters.js";
+import { spriteCanvas, HERO_IDLE, HERO_RUN_A, HERO_RUN_B, HERO_JUMP, BLOCK, TROPHY_BLOCK } from "./sprites.js?v=20261129b";
+import { createVfx } from "./vfx.js?v=20261129b";
+import { paintSky, paintSun, paintClouds, paintPyramids, paintDunes, paintTemples, paintGround, paintAnkh } from "./painters.js?v=20261129b";
 
 const TARGET_LOW_HEIGHT = 210;   // art pixels visible vertically
 const FG_HEIGHT = 104;           // art pixels in the (transparent) foreground strip — room for coin VFX

@@ -1,5 +1,5 @@
 // Page UI: HUD menu, reveal-on-scroll, counters, sprite canvases, achievement card.
-import { drawSprite, TROPHY } from "./pixel/sprites.js";
+import { drawSprite, TROPHY } from "./pixel/sprites.js?v=20261129b";
 
 const COUNT_DURATION_MS = 1200;
 const SPRITES = { TROPHY };

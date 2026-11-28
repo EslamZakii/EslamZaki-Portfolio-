@@ -1,6 +1,6 @@
 // Pixel VFX for the foreground: block-hit burst, spinning coin, sparkles, "+1", landing dust.
 import * as THREE from "three";
-import { spriteCanvas, COIN, SPARKLE, PLUS_ONE, PALETTE } from "./sprites.js";
+import { spriteCanvas, COIN, SPARKLE, PLUS_ONE, PALETTE } from "./sprites.js?v=20261129b";
 
 const GRAVITY = -260;
 const POOL_SIZE = 64;
