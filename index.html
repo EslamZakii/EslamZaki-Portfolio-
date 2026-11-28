@@ -34,7 +34,7 @@
       </ul>
     </nav>
     <div class="hud__cell hud__fps" title="Live frame rate">FPS <b id="hud-fps">--</b></div>
-    <a class="pbtn pbtn--small hud__cv" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>CV</a>
+    <a class="pbtn pbtn--small hud__cv cv-btn" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>CV</a>
     <button class="hud__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </header>
 
@@ -52,7 +52,7 @@
       </div>
       <div class="title-screen__cta">
         <a class="pbtn" href="#craft">▶ Start</a>
-        <a class="pbtn pbtn--alt" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>⬇ Download CV</a>
+        <a class="pbtn pbtn--alt cv-btn" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>⬇ Download CV</a>
       </div>
       <p class="blink" aria-hidden="true">SCROLL TO PLAY ▼</p>
     </section>
@@ -76,52 +76,13 @@
     </section>
 
     <section id="work" data-level="1-2" aria-labelledby="work-title">
-      <header class="level"><span class="level__tag">WORLD 1-2</span><h2 id="work-title">Featured</h2><p>Bonus stages I'm proud of.</p></header>
+      <header class="level"><span class="level__tag">WORLD 1-2</span><h2 id="work-title">Featured</h2><p>My game in development.</p></header>
 
       <article class="panel feature reveal">
-        <div class="feature__media feature__media--trophy" aria-hidden="true"><canvas class="sprite-canvas" data-sprite="TROPHY" width="16" height="16"></canvas><span>1ST</span></div>
-        <div class="feature__body">
-          <span class="chip chip--gold">★ Winner · Mentored by Future Games</span>
-          <h3>Arab Youth Center Game Hackathon</h3>
-          <p>We took <b>1st place</b> at the Arab Youth Center game hackathon in Dubai, with Future Games mentoring us throughout.</p>
-          <ul class="bullets">
-            <li><b>My role:</b> Technical Artist &amp; Game Developer.</li>
-            <li>Owned the art pipeline, shaders, real-time VFX, lighting and asset integration.</li>
-            <li>Built core Unity (C#) gameplay and took the game from concept to a polished, playable prototype and pitch inside the time limit.</li>
-            <li>Iterated on mentor feedback on design, scope and game feel.</li>
-          </ul>
-          <a class="pbtn pbtn--small" href="https://drive.google.com/file/d/1uJRZ5u4cwIWU9m4swFVsMgedESdNj_4T/view?usp=sharing" target="_blank" rel="noopener">▶ Watch the game</a>
-        </div>
-      </article>
-
-      <article class="panel feature feature--flip reveal" id="retarget">
-        <div class="feature__media feature__media--rig" aria-hidden="true">
-          <svg viewBox="0 0 200 150" class="rigviz" shape-rendering="crispEdges">
-            <g class="rigviz__src"><rect x="42" y="20" width="10" height="10"/><rect x="46" y="30" width="2" height="40"/><rect x="28" y="40" width="38" height="2"/><rect x="36" y="70" width="2" height="34"/><rect x="56" y="70" width="2" height="34"/><rect x="36" y="70" width="22" height="2"/></g>
-            <g class="rigviz__dst"><rect x="120" y="70" width="44" height="2"/><rect x="164" y="58" width="10" height="10"/><rect x="120" y="70" width="2" height="34"/><rect x="132" y="70" width="2" height="34"/><rect x="150" y="70" width="2" height="34"/><rect x="162" y="70" width="2" height="34"/></g>
-            <g class="rigviz__links"><rect x="66" y="40" width="54" height="2"/><rect x="58" y="96" width="62" height="2"/></g>
-            <text x="24" y="130">HUMANOID</text><text x="116" y="130">QUADRUPED</text>
-          </svg>
-        </div>
-        <div class="feature__body">
-          <span class="chip chip--lapis">AI-assisted · Unity editor tool</span>
-          <h3>RetargetStudio</h3>
-          <p>An animation retargeting tool I built for Unity with AI pair-programming. It reads any skeleton (humanoid, quadruped or generic), auto-maps the bones, solves with FK/IK, previews live and bakes clean clips in batches.</p>
-          <ul class="bullets">
-            <li><b>Auto Setup → Bake</b> one-click flow</li>
-            <li>Rig detection and bone-name matching</li>
-            <li>FK / IK / body solvers and an editable mapping graph</li>
-            <li>Live preview with a depth grid or plane</li>
-          </ul>
-          <p class="small">Hours per clip became minutes. I use AI the same way in my recent jobs: to speed up tooling and production while I own the decisions.</p>
-        </div>
-      </article>
-
-      <article class="panel feature reveal">
-        <a class="feature__media" href="https://eslamzakii.github.io/EzGamezStudio/#games" target="_blank" rel="noopener">
-          <img src="https://eslamzakii.github.io/EzGamezStudio/assets/space-cleaner.webp" alt="Space Cleaner: two ships linked by a red laser in an asteroid field" width="800" height="450" loading="lazy">
+        <div class="feature__media feature__media--video">
+          <video src="assets/space-cleaner-gameplay.mp4" poster="assets/space-cleaner-poster.jpg" width="1280" height="714" autoplay muted loop playsinline preload="metadata" aria-label="Space Cleaner gameplay: two ships linked by a laser clearing an asteroid field"></video>
           <span class="badge">In development</span>
-        </a>
+        </div>
         <div class="feature__body">
           <span class="chip">EZ GAMEZ · solo dev</span>
           <h3>Space Cleaner</h3>
@@ -279,14 +240,26 @@
     </section>
 
     <section id="inventory" data-level="1-5" aria-labelledby="inv-title">
-      <header class="level"><span class="level__tag">WORLD 1-5</span><h2 id="inv-title">Inventory</h2><p>Tools, certificates and training.</p></header>
+      <header class="level"><span class="level__tag">WORLD 1-5</span><h2 id="inv-title">Inventory</h2><p>Tools and certificates.</p></header>
       <ul class="inventory">
         <li>Unity</li><li>Shader Graph</li><li>HLSL</li><li>C#</li><li>Maya</li><li>Houdini</li><li>ZBrush</li><li>Substance</li><li>Spine 2D</li><li>Marmoset</li><li>Photon</li><li>Three.js</li><li>Claude Code</li><li>ChatGPT</li><li>Meshy AI</li><li>Midjourney</li>
       </ul>
+      <h3 class="subhead">Certificates</h3>
       <div class="grid grid--certs">
-        <article class="panel card card--gold reveal"><span class="card__ico">★</span><h3>1st Place · Game Hackathon</h3><p>Arab Youth Center, Dubai, mentored by Future Games. Role: Technical Artist &amp; Game Developer.</p></article>
-        <article class="panel card reveal"><span class="card__ico">✎</span><h3>Diploma in Game Art</h3><p>Information Technology Institute (ITI), Egypt · 2020 · Ubisoft certificate</p></article>
-        <article class="panel card reveal"><span class="card__ico">⌘</span><h3>B.Sc. Computer Science</h3><p>Misr Higher Institute for Computer Science · 2017</p></article>
+        <article class="panel card card--gold card--cert reveal">
+          <span class="card__ico">★</span>
+          <h3>1st Place · Arab Youth Center Game Hackathon</h3>
+          <p class="card__meta">Dubai, UAE · mentored by Future Games</p>
+          <ul class="bullets">
+            <li><b>My role:</b> Technical Artist &amp; Game Developer.</li>
+            <li>Owned the art pipeline, shaders, real-time VFX, lighting and asset integration.</li>
+            <li>Built core Unity (C#) gameplay and took the game from concept to a playable prototype and pitch within the time limit.</li>
+            <li>Iterated on Future Games mentors' feedback on design, scope and game feel.</li>
+          </ul>
+          <a class="pbtn pbtn--small" href="https://drive.google.com/file/d/1uJRZ5u4cwIWU9m4swFVsMgedESdNj_4T/view?usp=sharing" target="_blank" rel="noopener">▶ Watch our game</a>
+        </article>
+        <article class="panel card card--cert reveal"><span class="card__ico">✎</span><h3>Diploma in Game Art</h3><p class="card__meta">Information Technology Institute (ITI), Egypt · 2020</p><p>Minor in game art, with a Ubisoft certificate.</p></article>
+        <article class="panel card card--cert reveal"><span class="card__ico">⌘</span><h3>Bachelor of Computer Science</h3><p class="card__meta">Misr Higher Institute for Computer Science, Egypt · 2017</p><p>GPA 3.08</p></article>
       </div>
     </section>
 
@@ -318,7 +291,8 @@
       <p>You've seen the whole site! Thank you for visiting. I hope we made an adventure together.</p>
       <p class="achievement__score">COINS <b id="ach-coins">00</b> / <span id="ach-total">00</span></p>
       <div class="achievement__actions">
-        <a class="pbtn pbtn--small" href="mailto:Eslamzakiiv@gmail.com">Say hi</a>
+        <a class="pbtn pbtn--small cv-btn" href="assets/Eslam_Zaki_Senior_Technical_Artist.pdf" download>⬇ Get my CV</a>
+        <a class="pbtn pbtn--small pbtn--alt" href="mailto:Eslamzakiiv@gmail.com">Say hi</a>
         <button class="pbtn pbtn--small pbtn--alt" id="ach-replay" type="button">↺ Play again</button>
         <button class="pbtn pbtn--small pbtn--alt" id="ach-close" type="button">Close</button>
       </div>

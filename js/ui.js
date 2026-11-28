@@ -64,7 +64,10 @@ function setupAchievement() {
     reopen.hidden = false;
     if (!dialog.open) dialog.showModal();
   };
+  const unlockCv = () => document.body.classList.add("cv-unlocked");
+  if (sessionStorage.getItem("achievementSeen") === "1") unlockCv();
   window.addEventListener("level-complete", (e) => {
+    unlockCv();
     if (sessionStorage.getItem("achievementSeen") === "1") { reopen.hidden = false; return; }
     sessionStorage.setItem("achievementSeen", "1");
     open(e.detail);

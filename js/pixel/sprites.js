@@ -145,6 +145,26 @@ export const TROPHY = [
   "................",
 ];
 
+export const PLUS_ONE = [
+  "..W.....WW.",
+  "..W....WWW.",
+  "WWWWW...WW.",
+  "..W.....WW.",
+  "..W.....WW.",
+  "........WW.",
+  "......WWWWW",
+];
+
+export const SPARKLE = [
+  "...W...",
+  "...L...",
+  "..LGL..",
+  "WLGWGLW",
+  "..LGL..",
+  "...L...",
+  "...W...",
+];
+
 /** Draw a sprite into a 2D context at integer pixel (x, y). */
 export function drawSprite(ctx, rows, x = 0, y = 0, palette = PALETTE) {
   rows.forEach((row, ry) => {

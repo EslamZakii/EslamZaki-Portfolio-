@@ -3,11 +3,12 @@
 //   #bg  — sky, sun, clouds, pyramids, dunes, temples (behind content)
 //   #fg  — ground, hieroglyph blocks, coins, hero, ankh goal (in front, bottom strip)
 import * as THREE from "three";
-import { spriteCanvas, HERO_IDLE, HERO_RUN_A, HERO_RUN_B, HERO_JUMP, BLOCK, BLOCK_USED, COIN } from "./sprites.js";
+import { spriteCanvas, HERO_IDLE, HERO_RUN_A, HERO_RUN_B, HERO_JUMP, BLOCK } from "./sprites.js";
+import { createVfx } from "./vfx.js";
 import { paintSky, paintSun, paintClouds, paintPyramids, paintDunes, paintTemples, paintGround, paintAnkh } from "./painters.js";
 
 const TARGET_LOW_HEIGHT = 210;   // art pixels visible vertically
-const FG_HEIGHT = 60;            // art pixels in the foreground strip
+const FG_HEIGHT = 104;           // art pixels in the (transparent) foreground strip — room for coin VFX
 const GROUND_H = 16;
 const BLOCK_Y = GROUND_H + 28;   // bottom of hieroglyph blocks
 const JUMP_RANGE = 16;           // horizontal art px over which the hero jumps
@@ -96,8 +97,7 @@ function init() {
   fgScene.add(hero);
 
   const blockTex = texture(spriteCanvas(BLOCK));
-  const usedTex = texture(spriteCanvas(BLOCK_USED));
-  const coinCanvas = spriteCanvas(COIN);
+  const vfx = createVfx(fgScene);
   const ankh = spriteMesh(paintAnkh());
   fgScene.add(ankh);
 
@@ -111,22 +111,24 @@ function init() {
   let scale = 3, lowW = 0, lowH = 0, heroScreenX = 0, worldEnd = 0;
   let blocks = [];
   let coins = 0;
-  const popups = [];
 
   function toWorld(scrollY) { return (scrollY / scale) * SCROLL_TO_WORLD; }
 
   // Blocks are re-placed whenever page height changes (fonts, images, opened quests);
-  // already-collected blocks stay collected.
+  // already-collected blocks stay collected. Blocks never change look: they stay gold.
   function buildBlocks() {
-    const collected = new Set(blocks.filter((b) => b.hit).map((b) => b.level));
+    const collected = new Set(blocks.filter((b) => b.collected).map((b) => b.level));
     blocks.forEach((b) => fgScene.remove(b.mesh));
     blocks = [...document.querySelectorAll("[data-level]")].map((section) => {
-      const hit = collected.has(section.dataset.level);
       const mesh = spriteMesh(spriteCanvas(BLOCK));
-      mesh.material.map = hit ? usedTex : blockTex;
+      mesh.material.map = blockTex;
       fgScene.add(mesh);
       const triggerScroll = section.offsetTop - window.innerHeight * 0.55;
-      return { mesh, x: toWorld(Math.max(triggerScroll, 0)) + heroScreenX + 40, hit, bump: 0, level: section.dataset.level };
+      return {
+        mesh, bump: 0, armed: true, level: section.dataset.level,
+        collected: collected.has(section.dataset.level),
+        x: toWorld(Math.max(triggerScroll, 0)) + heroScreenX + 40,
+      };
     });
     worldEnd = toWorld(document.documentElement.scrollHeight - window.innerHeight) + heroScreenX + 48;
     resyncHits = true; // collect any block that now sits behind the hero
@@ -156,17 +158,16 @@ function init() {
     buildBlocks();
   }
 
-  function spawnCoin(x) {
-    const mesh = spriteMesh(coinCanvas);
-    fgScene.add(mesh);
-    popups.push({ mesh, x, y: BLOCK_Y + 16, life: 0 });
+  function collect(b) {
+    if (b.collected) return;
+    b.collected = true;
     coins += 1;
     if (hud.coins) hud.coins.textContent = String(coins).padStart(2, "0");
   }
 
   // ---- Loop ----
   const clock = new THREE.Clock();
-  let lastWorldX = 0, facing = 1, frames = 0, fpsTimer = 0, goalSent = false;
+  let lastWorldX = 0, facing = 1, frames = 0, fpsTimer = 0, goalSent = false, wasAirborne = false;
 
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
@@ -188,8 +189,19 @@ function init() {
       const dx = heroWorldX - b.x;
       if (Math.abs(dx) < JUMP_RANGE) heroY = Math.max(heroY, GROUND_H + JUMP_HEIGHT * (1 - (dx / JUMP_RANGE) ** 2));
       // Hit when the hero is under the block OR passed it this frame (fast scroll / nav jump).
-      const crossed = resyncHits ? dx >= 0 : (prevWorldX - b.x) * dx <= 0 && Math.abs(moved) > 0;
-      if ((Math.abs(dx) < 3 || crossed) && !b.hit) { b.hit = true; b.bump = 1; b.mesh.material.map = usedTex; spawnCoin(b.x); }
+      // Each forward pass plays the full hit VFX; the coin counter counts each world once.
+      if (Math.abs(dx) > JUMP_RANGE) b.armed = true;
+      if (resyncHits) {
+        if (dx >= 0) { collect(b); b.armed = false; } // silently collect worlds already passed
+      } else {
+        const crossed = (prevWorldX - b.x) * dx <= 0 && Math.abs(moved) > 0;
+        if (b.armed && (Math.abs(dx) < 3 || crossed)) {
+          b.armed = false;
+          b.bump = 1;
+          vfx.hit(b.x, BLOCK_Y + 16);
+          collect(b);
+        }
+      }
       if (dx >= -3) currentLevel = b.level;
       b.bump = Math.max(0, b.bump - dt * 6);
       b.mesh.position.set(Math.round(b.x - camX), BLOCK_Y + Math.round(Math.sin(b.bump * Math.PI) * 3), 0);
@@ -204,13 +216,10 @@ function init() {
     hero.position.set(heroScreenX, Math.round(heroY), 1);
     hero.scale.x = facing;
 
-    for (let i = popups.length - 1; i >= 0; i--) {
-      const p = popups[i];
-      p.life += dt;
-      p.mesh.position.set(Math.round(p.x - camX), Math.round(p.y + Math.sin(Math.min(p.life * 3, Math.PI)) * 18), 2);
-      p.mesh.visible = Math.floor(p.life * 20) % 2 === 0 || p.life < 0.35;
-      if (p.life > 0.9) { fgScene.remove(p.mesh); popups.splice(i, 1); }
-    }
+    const airborne = heroY > GROUND_H + 0.5;
+    if (wasAirborne && !airborne) vfx.dust(heroWorldX, GROUND_H);
+    wasAirborne = airborne;
+    vfx.update(dt, camX);
 
     ankh.position.set(Math.round(worldEnd - camX), GROUND_H, 0);
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;

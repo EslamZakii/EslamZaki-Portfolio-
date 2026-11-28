@@ -149,6 +149,13 @@ section { padding: clamp(5rem, 3rem + 6vw, 8rem) var(--pad-x) 0; max-width: 78re
 .card p { margin: 0; }
 .card__ico { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; background: var(--lapis); color: var(--gold-hi); font-size: 1.2rem; box-shadow: 0 0 0 3px var(--k); }
 .card--wide { grid-column: span 4; }
+.card--cert { display: flex; flex-direction: column; align-items: flex-start; }
+.card--cert .bullets { margin: 0.6rem 0 0.8rem; font-size: 0.95em; }
+.card--cert .pbtn { margin-top: auto; }
+.card__meta { font-weight: 600; color: var(--red); margin-bottom: 0.5rem !important; }
+.subhead { font: 400 0.8rem var(--f-pixel); color: #fff; text-shadow: 2px 2px 0 var(--k); margin: 2.2rem 0 0.6rem; }
+.grid--certs { grid-template-columns: 1.5fr 1fr; align-items: stretch; margin-top: 0; }
+.grid--certs .card--gold { grid-row: span 2; }
 .card--gold { background: var(--gold-hi); }
 .card { transition: transform 120ms steps(3); }
 .card:hover { transform: translate(-2px, -4px); }
@@ -158,16 +165,8 @@ section { padding: clamp(5rem, 3rem + 6vw, 8rem) var(--pad-x) 0; max-width: 78re
 .feature--flip .feature__media { order: 2; }
 .feature__media { position: relative; display: block; aspect-ratio: 16 / 11; background: var(--k); box-shadow: 0 0 0 var(--b) var(--k); overflow: hidden; }
 .feature__media img { width: 100%; height: 100%; object-fit: cover; }
-.feature__media--trophy { display: grid; place-items: center; background: repeating-linear-gradient(45deg, var(--lapis) 0 12px, var(--lapis-d) 12px 24px); }
-.feature__media--trophy canvas { width: 55%; max-width: 220px; height: auto; aspect-ratio: 1; image-rendering: pixelated; animation: bob 1.2s steps(2) infinite; }
-.feature__media--trophy span { position: absolute; top: 10%; right: 8%; font: 400 clamp(1rem, 0.6rem + 1.5vw, 1.8rem) var(--f-pixel); color: var(--gold); text-shadow: 3px 3px 0 var(--k); }
-@keyframes bob { 50% { transform: translateY(-6px); } }
-.feature__media--rig { background: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 10px 10px, #10203f; }
-.rigviz { width: 100%; height: 100%; }
-.rigviz__src rect { fill: var(--papyrus); }
-.rigviz__dst rect { fill: var(--teal); }
-.rigviz__links rect { fill: var(--gold); animation: blink 0.8s steps(2) infinite; }
-.rigviz text { font: 400 7px var(--f-pixel); fill: var(--gold-hi); }
+.feature__media--video { aspect-ratio: 16 / 9; background: #05070d; }
+.feature__media--video video { display: block; width: 100%; height: 100%; object-fit: contain; background: #05070d; }
 .feature__body h3 { font: 400 clamp(1rem, 0.7rem + 1.2vw, 1.6rem)/1.35 var(--f-pixel); color: var(--lapis-d); margin-bottom: 0.9rem; }
 .badge { position: absolute; top: 0.8rem; left: 0.8rem; font: 400 0.55rem var(--f-pixel); background: var(--red); color: #fff; padding: 0.6em 0.8em; box-shadow: 0 0 0 3px var(--k); }
 
@@ -215,6 +214,18 @@ section { padding: clamp(5rem, 3rem + 6vw, 8rem) var(--pad-x) 0; max-width: 78re
 .achievement h2 { font: 400 clamp(0.9rem, 0.7rem + 1vw, 1.3rem)/1.4 var(--f-pixel); color: var(--lapis-d); margin-bottom: 0.8rem; }
 .achievement__score { font: 400 0.65rem var(--f-pixel); }
 .achievement__actions { display: flex; flex-wrap: wrap; justify-content: center; }
+
+/* ===== CV button VFX: loops once the visitor has finished the level ===== */
+.cv-unlocked .cv-btn { position: relative; overflow: hidden; isolation: isolate; animation: cv-bounce 1.6s steps(8) infinite, cv-ring 0.9s steps(3) infinite; outline: 3px solid var(--gold); }
+.cv-unlocked .cv-btn::before { content: "★"; color: var(--red); animation: blink 0.5s steps(2) infinite; }
+.cv-unlocked .cv-btn::after {
+  content: ""; position: absolute; inset: -20% auto -20% -40%; width: 30%; z-index: -1;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0 4px, transparent 4px 8px);
+  transform: skewX(-20deg); animation: cv-shine 1.4s steps(10) infinite;
+}
+@keyframes cv-shine { to { left: 120%; } }
+@keyframes cv-bounce { 0%, 60%, 100% { transform: translateY(0); } 70% { transform: translateY(-6px); } 80% { transform: translateY(0); } 88% { transform: translateY(-3px); } }
+@keyframes cv-ring { 0% { outline-color: var(--gold); outline-offset: 2px; } 33% { outline-color: var(--red); outline-offset: 5px; } 66% { outline-color: var(--teal); outline-offset: 8px; } }
 
 /* ===== Reveal (stepped, like sprites) ===== */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.4s steps(4), transform 0.4s steps(4); }
